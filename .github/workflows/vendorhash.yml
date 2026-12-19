@@ -28,7 +28,7 @@ jobs:
           ref: ${{ github.head_ref }}
           token: ${{ secrets.DEPENDABOT_PUSH_TOKEN }}
           persist-credentials: true # zizmor: ignore[artipacked] the job pushes the fixed flake.nix; no artifacts are uploaded
-      - uses: cachix/install-nix-action@75c75c31ebece974e48ebc36b4ad125bd97bd97b # v31.11.3
+      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
       - name: recompute vendorHash
         run: |
           nix run --inputs-from . nixpkgs#just -- vendorhash # same recipe `just build` runs locally
